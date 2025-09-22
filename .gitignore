@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environment
+venv/
+.env
+.venv
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.qodo/
+
+# Project specific
+config/config.json
+logs/*.log
+downloads/
+downloads_history.json
+Vídeos/*.mp4
+Vídeos/*.mp3
+*.part
+*.temp
+*.download
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# Build files
+*.spec
+build/
+dist/
+*.pyc
+
+# Local development
+*.local
+.python-version
+.env.local

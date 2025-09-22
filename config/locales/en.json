@@ -1,0 +1,133 @@
+{
+  "app": {
+    "title": "AugCatcher - YouTube Video Downloader",
+    "version": "Version {version}"
+  },
+  "menu": {
+    "file": "File",
+    "edit": "Edit",
+    "view": "View",
+    "help": "Help",
+    "exit": "Exit",
+    "preferences": "Preferences",
+    "about": "About"
+  },
+  "main": {
+    "url_label": "YouTube URL:",
+    "url_placeholder": "Paste YouTube video link here...",
+    "quality_label": "Quality:",
+    "output_label": "Output folder:",
+    "output_placeholder": "Select folder to save the video...",
+    "download_button": "Download",
+    "cancel_button": "Cancel",
+    "clear_button": "Clear",
+    "progress_label": "Progress:",
+    "status_label": "Status:",
+    "history_label": "Download History"
+  },
+  "quality": {
+    "high_quality": "High quality (1080p)",
+    "medium_quality": "Medium quality (720p)",
+    "audio_only": "Audio only (MP3)"
+  },
+  "status": {
+    "ready": "Ready to download",
+    "validating": "Validating URL...",
+    "getting_info": "Getting video information...",
+    "downloading": "Downloading...",
+    "processing": "Processing...",
+    "completed": "Download completed!",
+    "error": "Download error",
+    "cancelled": "Download cancelled"
+  },
+  "messages": {
+    "url_required": "Please enter a YouTube URL",
+    "url_invalid": "Invalid URL. Please check if it's a YouTube link",
+    "path_required": "Please select an output folder",
+    "path_invalid": "Invalid output folder",
+    "download_started": "Download started: {title}",
+    "download_completed": "Download completed: {title}",
+    "download_failed": "Download failed: {error}",
+    "file_exists": "File already exists. Do you want to overwrite?",
+    "connection_error": "Connection error. Please check your internet",
+    "permission_error": "No permission to save in selected folder",
+    "disk_space_error": "Insufficient disk space",
+    "unknown_error": "Unknown error: {error}"
+  },
+  "history": {
+    "title": "Title",
+    "date": "Date",
+    "quality": "Quality",
+    "status": "Status",
+    "size": "Size",
+    "duration": "Duration",
+    "actions": "Actions",
+    "view": "View",
+    "open_folder": "Open folder",
+    "remove": "Remove",
+    "clear_all": "Clear history",
+    "export": "Export",
+    "import": "Import",
+    "no_downloads": "No downloads found",
+    "search_placeholder": "Search in history...",
+    "filter_all": "All",
+    "filter_successful": "Successful",
+    "filter_failed": "Failed",
+    "filter_today": "Today",
+    "filter_this_week": "This week",
+    "filter_this_month": "This month"
+  },
+  "dialogs": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "ok": "OK",
+    "yes": "Yes",
+    "no": "No",
+    "save": "Save",
+    "open": "Open",
+    "close": "Close",
+    "browse": "Browse..."
+  },
+  "notifications": {
+    "download_started": "Download started",
+    "download_completed": "Download completed",
+    "download_failed": "Download failed",
+    "app_started": "AugCatcher started",
+    "app_closing": "AugCatcher closing"
+  },
+  "errors": {
+    "title": "Error",
+    "validation_error": "Validation error",
+    "download_error": "Download error",
+    "file_error": "File error",
+    "network_error": "Network error",
+    "permission_error": "Permission error",
+    "unknown_error": "Unknown error"
+  },
+  "about": {
+    "title": "About AugCatcher",
+    "description": "A simple and intuitive application to download YouTube videos",
+    "version": "Version",
+    "author": "Author",
+    "license": "License",
+    "github": "GitHub",
+    "website": "Website"
+  },
+  "preferences": {
+    "title": "Preferences",
+    "general": "General",
+    "download": "Download",
+    "interface": "Interface",
+    "advanced": "Advanced",
+    "default_quality": "Default quality:",
+    "default_output": "Default folder:",
+    "theme": "Theme:",
+    "language": "Language:",
+    "show_notifications": "Show notifications",
+    "remember_position": "Remember window position",
+    "auto_cleanup": "Auto cleanup history (days):",
+    "max_history": "Max history entries:",
+    "save_button": "Save",
+    "reset_button": "Reset to defaults"
+  }
+}

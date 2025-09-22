@@ -1,0 +1,133 @@
+{
+  "app": {
+    "title": "AugCatcher - Downloader de Vídeos do YouTube",
+    "version": "Versão {version}"
+  },
+  "menu": {
+    "file": "Arquivo",
+    "edit": "Editar",
+    "view": "Visualizar",
+    "help": "Ajuda",
+    "exit": "Sair",
+    "preferences": "Preferências",
+    "about": "Sobre"
+  },
+  "main": {
+    "url_label": "URL do YouTube:",
+    "url_placeholder": "Cole aqui o link do vídeo do YouTube...",
+    "quality_label": "Qualidade:",
+    "output_label": "Pasta de destino:",
+    "output_placeholder": "Selecione a pasta onde salvar o vídeo...",
+    "download_button": "Baixar",
+    "cancel_button": "Cancelar",
+    "clear_button": "Limpar",
+    "progress_label": "Progresso:",
+    "status_label": "Status:",
+    "history_label": "Histórico de Downloads"
+  },
+  "quality": {
+    "high_quality": "Alta qualidade (1080p)",
+    "medium_quality": "Qualidade média (720p)",
+    "audio_only": "Apenas áudio (MP3)"
+  },
+  "status": {
+    "ready": "Pronto para baixar",
+    "validating": "Validando URL...",
+    "getting_info": "Obtendo informações do vídeo...",
+    "downloading": "Baixando...",
+    "processing": "Processando...",
+    "completed": "Download concluído!",
+    "error": "Erro no download",
+    "cancelled": "Download cancelado"
+  },
+  "messages": {
+    "url_required": "Por favor, insira uma URL do YouTube",
+    "url_invalid": "URL inválida. Verifique se é um link do YouTube",
+    "path_required": "Por favor, selecione uma pasta de destino",
+    "path_invalid": "Pasta de destino inválida",
+    "download_started": "Download iniciado: {title}",
+    "download_completed": "Download concluído: {title}",
+    "download_failed": "Falha no download: {error}",
+    "file_exists": "Arquivo já existe. Deseja sobrescrever?",
+    "connection_error": "Erro de conexão. Verifique sua internet",
+    "permission_error": "Sem permissão para salvar na pasta selecionada",
+    "disk_space_error": "Espaço insuficiente em disco",
+    "unknown_error": "Erro desconhecido: {error}"
+  },
+  "history": {
+    "title": "Título",
+    "date": "Data",
+    "quality": "Qualidade",
+    "status": "Status",
+    "size": "Tamanho",
+    "duration": "Duração",
+    "actions": "Ações",
+    "view": "Ver",
+    "open_folder": "Abrir pasta",
+    "remove": "Remover",
+    "clear_all": "Limpar histórico",
+    "export": "Exportar",
+    "import": "Importar",
+    "no_downloads": "Nenhum download encontrado",
+    "search_placeholder": "Buscar no histórico...",
+    "filter_all": "Todos",
+    "filter_successful": "Bem-sucedidos",
+    "filter_failed": "Falharam",
+    "filter_today": "Hoje",
+    "filter_this_week": "Esta semana",
+    "filter_this_month": "Este mês"
+  },
+  "dialogs": {
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "ok": "OK",
+    "yes": "Sim",
+    "no": "Não",
+    "save": "Salvar",
+    "open": "Abrir",
+    "close": "Fechar",
+    "browse": "Procurar..."
+  },
+  "notifications": {
+    "download_started": "Download iniciado",
+    "download_completed": "Download concluído",
+    "download_failed": "Download falhou",
+    "app_started": "AugCatcher iniciado",
+    "app_closing": "AugCatcher sendo encerrado"
+  },
+  "errors": {
+    "title": "Erro",
+    "validation_error": "Erro de validação",
+    "download_error": "Erro de download",
+    "file_error": "Erro de arquivo",
+    "network_error": "Erro de rede",
+    "permission_error": "Erro de permissão",
+    "unknown_error": "Erro desconhecido"
+  },
+  "about": {
+    "title": "Sobre o AugCatcher",
+    "description": "Um aplicativo simples e intuitivo para baixar vídeos do YouTube",
+    "version": "Versão",
+    "author": "Autor",
+    "license": "Licença",
+    "github": "GitHub",
+    "website": "Website"
+  },
+  "preferences": {
+    "title": "Preferências",
+    "general": "Geral",
+    "download": "Download",
+    "interface": "Interface",
+    "advanced": "Avançado",
+    "default_quality": "Qualidade padrão:",
+    "default_output": "Pasta padrão:",
+    "theme": "Tema:",
+    "language": "Idioma:",
+    "show_notifications": "Mostrar notificações",
+    "remember_position": "Lembrar posição da janela",
+    "auto_cleanup": "Limpeza automática do histórico (dias):",
+    "max_history": "Máximo de entradas no histórico:",
+    "save_button": "Salvar",
+    "reset_button": "Restaurar padrões"
+  }
+}
