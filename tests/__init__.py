@@ -1,3 +1,3 @@
 """
-Pacote de testes da aplicação AugCatcher.
+Pacote de testes da aplicação YoutCatcher.
 """

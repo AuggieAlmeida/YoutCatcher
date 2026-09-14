@@ -1,5 +1,5 @@
 """
-Pacote de modelos da aplicação AugCatcher.
+Pacote de modelos da aplicação YoutCatcher.
 """
 
 from .video_model import (

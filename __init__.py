@@ -1,5 +1,5 @@
 """
-Pacote principal da aplicação AugCatcher.
+Pacote principal da aplicação YoutCatcher.
 """
 
 __version__ = "1.0.0"

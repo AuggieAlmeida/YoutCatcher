@@ -1,5 +1,5 @@
 """
-Configuração de logging para a aplicação AugCatcher.
+Configuração de logging para a aplicação YoutCatcher.
 """
 import logging
 import logging.handlers
@@ -9,10 +9,10 @@ from datetime import datetime
 from typing import Optional
 
 
-class AugCatcherLogger:
-    """Logger customizado para a aplicação AugCatcher."""
+class YoutCatcherLogger:
+    """Logger customizado para a aplicação YoutCatcher."""
     
-    def __init__(self, name: str = "AugCatcher", log_dir: str = "logs"):
+    def __init__(self, name: str = "YoutCatcher", log_dir: str = "logs"):
         """
         Inicializa o logger.
         
@@ -91,11 +91,11 @@ class AugCatcherLogger:
     
     def log_app_start(self):
         """Log para início da aplicação."""
-        self._logger.info("=== AugCatcher iniciado ===")
+        self._logger.info("=== YoutCatcher iniciado ===")
     
     def log_app_shutdown(self):
         """Log para encerramento da aplicação."""
-        self._logger.info("=== AugCatcher encerrado ===")
+        self._logger.info("=== YoutCatcher encerrado ===")
     
     def log_config_loaded(self, config_path: str):
         """Log para configuração carregada."""
@@ -107,10 +107,10 @@ class AugCatcherLogger:
 
 
 # Instância global do logger
-_logger_instance: Optional[AugCatcherLogger] = None
+_logger_instance: Optional[YoutCatcherLogger] = None
 
 
-def get_logger(name: str = "AugCatcher") -> logging.Logger:
+def get_logger(name: str = "YoutCatcher") -> logging.Logger:
     """
     Retorna uma instância do logger.
     
@@ -123,12 +123,12 @@ def get_logger(name: str = "AugCatcher") -> logging.Logger:
     global _logger_instance
     
     if _logger_instance is None:
-        _logger_instance = AugCatcherLogger(name)
+        _logger_instance = YoutCatcherLogger(name)
     
     return _logger_instance.get_logger()
 
 
-def setup_logger(log_dir: str = "logs") -> AugCatcherLogger:
+def setup_logger(log_dir: str = "logs") -> YoutCatcherLogger:
     """
     Configura o logger global.
     
@@ -140,8 +140,9 @@ def setup_logger(log_dir: str = "logs") -> AugCatcherLogger:
     """
     global _logger_instance
     
-    _logger_instance = AugCatcherLogger(log_dir=log_dir)
+    _logger_instance = YoutCatcherLogger(log_dir=log_dir)
     return _logger_instance
+
 
 
 def log_function_call(func_name: str, **kwargs):

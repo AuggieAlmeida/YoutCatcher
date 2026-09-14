@@ -1,5 +1,5 @@
 """
-Testes para os validadores da aplicação AugCatcher.
+Testes para os validadores da aplicação YoutCatcher.
 """
 import pytest
 import tempfile

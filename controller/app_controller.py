@@ -1,5 +1,5 @@
 """
-Controller principal da aplicação AugCatcher.
+Controller principal da aplicação YoutCatcher.
 """
 import json
 import os
@@ -267,8 +267,11 @@ class AppController:
             if not is_valid:
                 return False, error
             
-            # Obtém informações do vídeo se não estiverem carregadas
-            if not self.video_model.has_video_info():
+            # Obtém informações quando ainda não há dados ou a URL mudou.
+            if (
+                not self.video_model.has_video_info()
+                or self.video_model.video_info.url != url
+            ):
                 success, video_info, error = self.get_video_info(url)
                 if not success:
                     return False, error
@@ -337,6 +340,9 @@ class AppController:
             if result.success:
                 self._update_status("Download concluído!")
                 self.logger.info("Download concluído com sucesso")
+            elif result.error_message and "cancelado" in result.error_message.lower():
+                self._update_status("Download cancelado")
+                self.logger.info("Download cancelado pelo usuário")
             else:
                 self._update_status(f"Erro: {result.error_message}")
                 self.logger.error(f"Download falhou: {result.error_message}")
@@ -373,10 +379,8 @@ class AppController:
         if not self._is_downloading:
             return False
         
-        # TODO: Implementar cancelamento real do yt-dlp
-        self._is_downloading = False
-        self._current_download_request = None
-        self._update_status("Download cancelado")
+        self.download_service.cancel_download()
+        self._update_status("Cancelando download...")
         
         return True
     

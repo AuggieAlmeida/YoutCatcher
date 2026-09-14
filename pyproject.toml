@@ -7,7 +7,7 @@ name = "youtcatcher"
 version = "1.0.0"
 description = "Um aplicativo desktop para baixar vídeos do YouTube"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.13"
 license = {text = "MIT"}
 authors = [
     {name = "Augusto Almeida", email = "augusto.almeida2@icloud.com"},
@@ -28,7 +28,6 @@ classifiers = [
 dependencies = [
     "yt-dlp>=2023.12.30",
     "customtkinter>=5.2.0",
-    "python-dotenv>=1.0.0",
     "requests>=2.31.0",
 ]
 
@@ -45,12 +44,12 @@ dev = [
 ]
 
 [project.scripts]
-augcatcher = "main:main"
+youtcatcher = "main:main"
 
 [project.urls]
-Homepage = "https://github.com/seu-usuario/AugCatcher"
-Repository = "https://github.com/seu-usuario/AugCatcher"
-Issues = "https://github.com/seu-usuario/AugCatcher/issues"
+Homepage = "https://github.com/seu-usuario/YoutCatcher"
+Repository = "https://github.com/seu-usuario/YoutCatcher"
+Issues = "https://github.com/seu-usuario/YoutCatcher/issues"
 
 [tool.black]
 line-length = 88

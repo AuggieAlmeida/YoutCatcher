@@ -1,5 +1,5 @@
 """
-Testes para os modelos da aplicação AugCatcher.
+Testes para os modelos da aplicação YoutCatcher.
 """
 import pytest
 from datetime import datetime

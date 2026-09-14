@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Script de build para gerar executáveis do AugCatcher.
+Script de build para gerar executáveis do YoutCatcher.
 """
 import os
 import sys
@@ -12,13 +12,13 @@ from pathlib import Path
 
 def run_command(command, description):
     """Executa um comando e trata erros."""
-    print(f"🔄 {description}...")
+    print(f"{description}...")
     try:
         result = subprocess.run(command, shell=True, check=True, capture_output=True, text=True)
-        print(f"✅ {description} concluído!")
+        print(f"{description} concluído.")
         return True
     except subprocess.CalledProcessError as e:
-        print(f"❌ Erro ao {description.lower()}: {e}")
+        print(f"Erro ao {description.lower()}: {e}")
         if e.stdout:
             print(f"Saída: {e.stdout}")
         if e.stderr:
@@ -33,13 +33,13 @@ def clean_build():
     for dir_name in dirs_to_clean:
         if os.path.exists(dir_name):
             shutil.rmtree(dir_name)
-            print(f"🗑️ Removido: {dir_name}")
+            print(f"Removido: {dir_name}")
     
     # Remove arquivos .spec antigos
     for spec_file in Path(".").glob("*.spec"):
-        if spec_file.name != "AugCatcher.spec":
+        if spec_file.name != "YoutCatcher.spec":
             spec_file.unlink()
-            print(f"🗑️ Removido: {spec_file}")
+            print(f"Removido: {spec_file}")
 
 
 def install_build_dependencies():
@@ -78,10 +78,10 @@ def build_executable():
         
         if exe_path.exists():
             size = exe_path.stat().st_size / (1024 * 1024)  # MB
-            print(f"📦 Executável criado: {exe_path} ({size:.1f} MB)")
+            print(f"Executável criado: {exe_path} ({size:.1f} MB)")
             return True
         else:
-            print(f"❌ Executável não encontrado: {exe_path}")
+            print(f"Executável não encontrado: {exe_path}")
             return False
     
     return False
@@ -89,11 +89,11 @@ def build_executable():
 
 def build_with_spec():
     """Constrói usando o arquivo .spec."""
-    if not os.path.exists("AugCatcher.spec"):
-        print("❌ Arquivo AugCatcher.spec não encontrado")
+    if not os.path.exists("YoutCatcher.spec"):
+        print("Arquivo YoutCatcher.spec não encontrado.")
         return False
     
-    return run_command("pyinstaller AugCatcher.spec", "Construindo com arquivo .spec")
+    return run_command("pyinstaller YoutCatcher.spec", "Construindo com arquivo .spec")
 
 
 def create_portable_version():
@@ -101,19 +101,19 @@ def create_portable_version():
     system = platform.system()
     
     if system == "Windows":
-        exe_name = "AugCatcher-Windows.exe"
+        exe_name = "YoutCatcher-Windows.exe"
     elif system == "Darwin":
-        exe_name = "AugCatcher-macOS"
+        exe_name = "YoutCatcher-macOS"
     else:
-        exe_name = "AugCatcher-Linux"
+        exe_name = "YoutCatcher-Linux"
     
     exe_path = Path("dist") / exe_name
     if not exe_path.exists():
-        print(f"❌ Executável não encontrado: {exe_path}")
+        print(f"Executável não encontrado: {exe_path}")
         return False
     
     # Cria diretório portável
-    portable_dir = Path("dist") / "AugCatcher-Portable"
+    portable_dir = Path("dist") / "YoutCatcher-Portable"
     portable_dir.mkdir(exist_ok=True)
     
     # Copia executável
@@ -136,24 +136,26 @@ def create_portable_version():
     # Cria script de inicialização
     if system == "Windows":
         launcher_content = f"""@echo off
-echo Iniciando AugCatcher...
+echo Iniciando YoutCatcher...
 {exe_name}
 pause
 """
-        launcher_path = portable_dir / "Iniciar-AugCatcher.bat"
+        launcher_path = portable_dir / "Iniciar-YoutCatcher.bat"
     else:
         launcher_content = f"""#!/bin/bash
-echo "Iniciando AugCatcher..."
+echo "Iniciando YoutCatcher..."
 ./{exe_name}
 read -p "Pressione Enter para continuar..."
 """
-        launcher_path = portable_dir / "iniciar-augcatcher.sh"
-        os.chmod(launcher_path, 0o755)
+        launcher_path = portable_dir / "iniciar-youtcatcher.sh"
     
     with open(launcher_path, "w", encoding="utf-8") as f:
         f.write(launcher_content)
+
+    if system != "Windows":
+        os.chmod(launcher_path, 0o755)
     
-    print(f"📦 Versão portável criada: {portable_dir}")
+    print(f"Versão portável criada: {portable_dir}")
     return True
 
 
@@ -162,7 +164,7 @@ def show_build_info():
     system = platform.system()
     python_version = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
     
-    print("📋 Informações do Build:")
+    print("Informações do build:")
     print(f"   Sistema: {system}")
     print(f"   Python: {python_version}")
     print(f"   Arquitetura: {platform.machine()}")
@@ -170,7 +172,7 @@ def show_build_info():
     # Lista arquivos criados
     dist_dir = Path("dist")
     if dist_dir.exists():
-        print("\n📦 Arquivos criados:")
+        print("\nArquivos criados:")
         for file_path in dist_dir.rglob("*"):
             if file_path.is_file():
                 size = file_path.stat().st_size / (1024 * 1024)  # MB
@@ -179,7 +181,7 @@ def show_build_info():
 
 def main():
     """Função principal de build."""
-    print("🔨 Construindo AugCatcher...")
+    print("Construindo YoutCatcher...")
     print("=" * 50)
     
     # Limpa builds anteriores
@@ -191,7 +193,7 @@ def main():
     
     # Constrói o executável
     if not build_executable():
-        print("❌ Falha na construção do executável")
+        print("Falha na construção do executável.")
         sys.exit(1)
     
     # Cria versão portável
@@ -201,19 +203,19 @@ def main():
     show_build_info()
     
     print("=" * 50)
-    print("🎉 Build concluído com sucesso!")
-    print("\n📁 Arquivos criados em:")
+    print("Build concluído com sucesso.")
+    print("\nArquivos criados em:")
     print("   dist/ - Executáveis")
-    print("   dist/AugCatcher-Portable/ - Versão portável")
+    print("   dist/YoutCatcher-Portable/ - Versão portável")
     
-    print("\n🚀 Para testar:")
+    print("\nPara testar:")
     system = platform.system()
     if system == "Windows":
-        print("   dist\\AugCatcher-Windows.exe")
+        print("   dist\\YoutCatcher-Windows.exe")
     elif system == "Darwin":
-        print("   dist/AugCatcher-macOS")
+        print("   dist/YoutCatcher-macOS")
     else:
-        print("   dist/AugCatcher-Linux")
+        print("   dist/YoutCatcher-Linux")
 
 
 if __name__ == "__main__":

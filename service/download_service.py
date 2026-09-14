@@ -20,10 +20,18 @@ from utils.logger import get_logger
 from utils.validators import get_validator
 
 
+class DownloadCancelled(Exception):
+    """Sinaliza que o usuário pediu cancelamento do download."""
+
+
 class DownloadProgressCallback:
     """Callback para progresso de download."""
     
-    def __init__(self, progress_callback: Optional[Callable[[float], None]] = None):
+    def __init__(
+        self,
+        progress_callback: Optional[Callable[[float], None]] = None,
+        cancel_requested: Optional[Callable[[], bool]] = None,
+    ):
         """
         Inicializa o callback.
         
@@ -31,6 +39,7 @@ class DownloadProgressCallback:
             progress_callback: Função para receber atualizações de progresso
         """
         self.progress_callback = progress_callback
+        self.cancel_requested = cancel_requested
         self.logger = get_logger()
     
     def __call__(self, d: Dict[str, Any]):
@@ -41,6 +50,9 @@ class DownloadProgressCallback:
             d: Dicionário com informações do progresso
         """
         try:
+            if self.cancel_requested and self.cancel_requested():
+                raise DownloadCancelled("Download cancelado pelo usuário")
+
             if d['status'] == 'downloading':
                 if 'total_bytes' in d and d['total_bytes'] and d['total_bytes'] > 0:
                     percent = (d['downloaded_bytes'] / d['total_bytes']) * 100
@@ -54,6 +66,8 @@ class DownloadProgressCallback:
             elif d['status'] == 'finished':
                 self.logger.info("Download concluído")
                 
+        except DownloadCancelled:
+            raise
         except Exception as e:
             self.logger.error(f"Erro no callback de progresso: {str(e)}")
 
@@ -66,6 +80,7 @@ class DownloadService:
         self.logger = get_logger()
         self.validator = get_validator()
         self._progress_callback: Optional[Callable[[float], None]] = None
+        self._cancel_requested = False
     
     def set_progress_callback(self, callback: Callable[[float], None]):
         """
@@ -75,6 +90,13 @@ class DownloadService:
             callback: Função para receber atualizações de progresso
         """
         self._progress_callback = callback
+
+    def cancel_download(self) -> None:
+        """Solicita o cancelamento do download em andamento."""
+        self._cancel_requested = True
+
+    def _is_cancel_requested(self) -> bool:
+        return self._cancel_requested
     
     def get_video_info(self, url: str) -> VideoInfo:
         """
@@ -142,7 +164,12 @@ class DownloadService:
         # Configurações base
         opts = {
             'outtmpl': str(output_dir / f"{filename}{extension}"),
-            'progress_hooks': [DownloadProgressCallback(self._progress_callback)],
+            'progress_hooks': [
+                DownloadProgressCallback(
+                    self._progress_callback,
+                    self._is_cancel_requested,
+                )
+            ],
             'quiet': False,
             'no_warnings': False,
         }
@@ -182,6 +209,7 @@ class DownloadService:
             Resultado do download
         """
         start_time = time.time()
+        self._cancel_requested = False
         
         self.logger.info(
             f"Iniciando download - "
@@ -223,6 +251,8 @@ class DownloadService:
                 try:
                     ydl.download([request.video_info.url])
                 except Exception as download_error:
+                    if self._cancel_requested:
+                        raise DownloadCancelled("Download cancelado pelo usuário")
                     self.logger.error(f"Erro durante download: {str(download_error)}")
                     raise download_error
             
@@ -275,7 +305,18 @@ class DownloadService:
                 download_duration=download_duration
             )
             
+        except DownloadCancelled as e:
+            self.logger.info(str(e))
+            return DownloadResult(
+                success=False,
+                error_message=str(e)
+            )
         except DownloadError as e:
+            if self._cancel_requested:
+                return DownloadResult(
+                    success=False,
+                    error_message="Download cancelado pelo usuário"
+                )
             error_msg = f"Erro do yt-dlp: {str(e)}"
             self.logger.error(error_msg, exc_info=True)
             return DownloadResult(

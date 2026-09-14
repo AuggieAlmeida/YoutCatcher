@@ -1,5 +1,5 @@
 """
-Validadores para a aplicação AugCatcher.
+Validadores para a aplicação YoutCatcher.
 """
 import re
 import os

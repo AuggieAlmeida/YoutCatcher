@@ -1,9 +1,9 @@
 """
-Pacote de utilitários da aplicação AugCatcher.
+Pacote de utilitários da aplicação YoutCatcher.
 """
 
 from .logger import (
-    AugCatcherLogger,
+    YoutCatcherLogger,
     get_logger,
     setup_logger,
     log_info,
@@ -24,7 +24,7 @@ from .validators import (
 )
 
 __all__ = [
-    'AugCatcherLogger',
+    'YoutCatcherLogger',
     'get_logger',
     'setup_logger',
     'log_info',

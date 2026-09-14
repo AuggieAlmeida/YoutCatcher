@@ -1,7 +1,6 @@
 # Core dependencies
 yt-dlp>=2023.12.30
 customtkinter>=5.2.0
-python-dotenv>=1.0.0
 # Note: Python 3.13 has tkinter compatibility issues on macOS Sequoia beta
 # Use Python 3.12 for macOS development until stable releases
 

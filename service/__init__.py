@@ -1,5 +1,5 @@
 """
-Pacote de serviços da aplicação AugCatcher.
+Pacote de serviços da aplicação YoutCatcher.
 """
 
 from .download_service import (

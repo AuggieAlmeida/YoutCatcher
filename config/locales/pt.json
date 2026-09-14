@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "AugCatcher - Downloader de Vídeos do YouTube",
+    "title": "YoutCatcher - Downloader de Vídeos do YouTube",
     "version": "Versão {version}"
   },
   "menu": {
@@ -92,8 +92,8 @@
     "download_started": "Download iniciado",
     "download_completed": "Download concluído",
     "download_failed": "Download falhou",
-    "app_started": "AugCatcher iniciado",
-    "app_closing": "AugCatcher sendo encerrado"
+    "app_started": "YoutCatcher iniciado",
+    "app_closing": "YoutCatcher sendo encerrado"
   },
   "errors": {
     "title": "Erro",
@@ -105,7 +105,7 @@
     "unknown_error": "Erro desconhecido"
   },
   "about": {
-    "title": "Sobre o AugCatcher",
+    "title": "Sobre o YoutCatcher",
     "description": "Um aplicativo simples e intuitivo para baixar vídeos do YouTube",
     "version": "Versão",
     "author": "Autor",
